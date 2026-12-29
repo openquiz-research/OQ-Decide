@@ -1,0 +1,10 @@
+name: Question
+description: About the method, the results or your own task
+labels: [question]
+body:
+  - type: textarea
+    attributes:
+      label: Your question
+      description: For questions about accuracy, add the options, the number of texts and a few made-up examples.
+    validations:
+      required: true

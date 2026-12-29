@@ -1,0 +1,19 @@
+name: Bug report
+description: Something fails or gives a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: The command or code, and the full error message. Please do not post private data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you expected
+  - type: input
+    attributes:
+      label: Versions
+      description: Operating system, Python, torch, transformers, oqd
+    validations:
+      required: true

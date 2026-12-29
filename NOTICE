@@ -1,0 +1,17 @@
+oqd: Compile the Question, Not the State
+Copyright 2026 OpenQuiz (https://openquiz.ai)
+
+The Apache License does not cover the use of the name and the logo of OpenQuiz
+(assets/logo.png), see section 6 of the license.
+
+assets/demo.webp shows the Franka Emika Panda model of MuJoCo Menagerie (Apache License 2.0), household
+objects of Google Scanned Objects (Google Research, CC BY 4.0) in the MuJoCo version by Kevin Zakka, and
+three sentences of the dataset neurae/dnd_style_intents (Apache License 2.0).
+
+examples/bank_calls.txt, examples/bank_new.txt and examples/bank_gold.txt contain transcripts and
+labels from MINDS-14 by PolyAI (https://huggingface.co/datasets/PolyAI/minds14), licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The transcripts were split into two files;
+the names of the classes are written with spaces.
+
+benchmarks/answers contains probabilities computed with Qwen3.5-9B (Apache License 2.0) on the
+public datasets that are listed in benchmarks/suites.py. It contains no text of these datasets.

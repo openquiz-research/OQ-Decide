@@ -1,0 +1,8 @@
+{
+  "question": "What is the intent of this bank customer's phone request?",
+  "options": [
+    "abroad", "address", "app error", "atm limit", "balance", "business loan", "card issues",
+    "cash deposit", "direct debit", "freeze", "high value payment", "joint account",
+    "latest transactions", "pay bill"
+  ]
+}

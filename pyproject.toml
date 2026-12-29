@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oqd"
+version = "1.0.0"
+description = "Compile a question with fixed answers once, then decide in about 2 ms on one CPU thread."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Hieu Phan", email = "hieuphan@openquiz.ai" },
+]
+keywords = ["text classification", "zero-shot", "hypernetwork", "distillation", "CPU inference"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "huggingface-hub>=0.24",
+    "numpy>=1.24",
+    "safetensors>=0.4",
+    "tokenizers>=0.19",
+    "torch>=2.2",
+    "transformers>=4.51",
+]
+
+[project.optional-dependencies]
+llm = ["mlx-lm>=0.30; platform_system == 'Darwin' and platform_machine == 'arm64'"]
+onnx = ["onnx>=1.16", "onnxruntime>=1.18"]
+bench = ["pandas>=2.0", "pyarrow>=15"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.urls]
+OpenQuiz = "https://openquiz.ai"
+Repository = "https://github.com/openquiz-research/OQ-Decide"
+Paper = "https://github.com/openquiz-research/OQ-Decide/blob/main/paper/compile_the_question.pdf"
+
+[project.scripts]
+oqd = "oqd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oqd = ["weights/*", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not models'"
+markers = ["models: needs the pretrained models (about 2 GB)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B905", "SIM108"]
